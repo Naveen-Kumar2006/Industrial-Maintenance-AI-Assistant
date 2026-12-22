@@ -1,11 +1,15 @@
-from sentence_transformers import SentenceTransformer
-embedding_model=SentenceTransformer("all-MiniLM-L6-v2")
-texts=["The machine motor is overheating.",
-    "The motor temperature is increasing.",
-    "The weather is very cold today."]
-embeddings=embedding_model.encode(texts)
-print(embeddings.shape)
-
+from src.embedding import Embedding
 from sklearn.metrics.pairwise import cosine_similarity
-similarity=cosine_similarity(embeddings)
+
+texts = [
+    "The machine motor is overheating.",
+    "The motor temperature is increasing.",
+    "The weather is very cold today."
+]
+
+embedding_model = Embedding()
+embedding_result = embedding_model.generate_embeddings(texts)
+print("Embedding shape:", embedding_result.shape)
+similarity = cosine_similarity(embedding_result)
+print("Cosine Similarity:")
 print(similarity)
