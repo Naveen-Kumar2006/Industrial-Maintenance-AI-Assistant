@@ -539,12 +539,14 @@ version = "0.1.0"
 source = { virtual = "." }
 dependencies = [
     { name = "langchain-community" },
+    { name = "langchain-text-splitters" },
     { name = "pypdf" },
 ]
 
 [package.metadata]
 requires-dist = [
     { name = "langchain-community", specifier = ">=0.4.2" },
+    { name = "langchain-text-splitters", specifier = ">=1.2.0" },
     { name = "pypdf", specifier = ">=7.4.2" },
 ]
 

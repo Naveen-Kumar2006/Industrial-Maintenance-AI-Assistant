@@ -6,5 +6,6 @@ readme = "README.md"
 requires-python = ">=3.12"
 dependencies = [
     "langchain-community>=0.4.2",
+    "langchain-text-splitters>=1.2.0",
     "pypdf>=7.4.2",
 ]
