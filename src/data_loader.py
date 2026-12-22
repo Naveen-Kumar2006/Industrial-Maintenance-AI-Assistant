@@ -1,0 +1,19 @@
+from pathlib import Path
+from langchain_community.document_loaders import PyPDFLoader
+class DataLoader:
+    def __init__(self,data_path):
+        self.data_path=data_path
+    def load_document(self):
+        if self.data_path.exists():
+            documents=[]
+            pdf_file=list(self.data_path.rglob("*.pdf"))
+            print("DOcument loaded")
+
+        else:
+            raise FileNotFoundError(f"Directory not found : {self.data_path}")
+        for file_path in pdf_file:
+            loader=PyPDFLoader(str(file_path))
+            loaded_docs=loader.load()
+            documents.extend(loaded_docs)
+        return documents
+    
