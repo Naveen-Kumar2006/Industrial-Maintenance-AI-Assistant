@@ -7,7 +7,7 @@ class DataLoader:
         if self.data_path.exists():
             documents=[]
             pdf_file=list(self.data_path.rglob("*.pdf"))
-            print("DOcument loaded")
+            print("DOcument path loaded")
 
         else:
             raise FileNotFoundError(f"Directory not found : {self.data_path}")

@@ -2,6 +2,7 @@ from pathlib import Path
 from src.data_loader import DataLoader
 from src.vector_store import VectorStore
 from langchain_text_splitters import RecursiveCharacterTextSplitter
+
 base_dir=Path(__file__).resolve().parent.parent
 data_path=base_dir/"data"/"raw"/"manuals"
 data_loader_object=DataLoader(data_path)
