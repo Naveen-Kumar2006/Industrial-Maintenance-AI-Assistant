@@ -19,7 +19,7 @@ class VectorStore:
         print("Toatl documents mapped:",len(self.documents))
 
     def search(self,query,k=3):
-        query_embeddings=self.embedding_model_object.generate_embeddings(query)
+        query_embeddings=self.embedding_model_object.generate_embeddings([query])
         query_embeddings=np.asarray(query_embeddings,dtype="float32")
         distance,indices=self.index.search(query_embeddings,k)
         retrived_documents=[self.documents[int(inx)] for inx in indices[0] if inx!=-1]
