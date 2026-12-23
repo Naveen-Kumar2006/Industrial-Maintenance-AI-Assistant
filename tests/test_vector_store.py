@@ -14,15 +14,15 @@ print("No of chunks",len(chunks))
 vector_store_object=VectorStore()
 vector_store_object.add_documents(chunks)
 
-query = [
+queries = [
+    "Why is the industrial motor overheating?",
     "What causes bearing overheating?",
     "Why does a centrifugal pump experience cavitation?"
 ]
-retrived_documents,distance=vector_store_object.search(query,k=3)
-print(f"User query is :{query}")
-print("Retrived Document :-")
-for i,document in enumerate(retrived_documents):
-    print(f"chunk : {i+1}")
-    print(f"Distance : {distance[0][i]}")
-    print(document.page_content)
-    print("\n\n\n")
+for query in queries:
+    print("query :",query)
+    retrived_documents,distance=vector_store_object.search(query,k=3)
+    for i,document in enumerate(retrived_documents):
+        print("chunk:",i+1)
+        print(document.page_content)
+        print("\n\n\n")
