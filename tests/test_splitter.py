@@ -7,7 +7,7 @@ PDF_PATH = DATA_PATH / "ai.pdf"
 loader=PyPDFLoader(str(PDF_PATH))
 documents=loader.load()
 print("Total documents :",len(documents))
-text_splitter=RecursiveCharacterTextSplitter(chunk_size=200,chunk_overlap=100)
+text_splitter=RecursiveCharacterTextSplitter(chunk_size=750,chunk_overlap=150)
 chunks=text_splitter.split_documents(documents)
 print("No of chunks :",len(chunks))
 print("first chunk")
