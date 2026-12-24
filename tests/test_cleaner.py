@@ -1,14 +1,15 @@
 from pathlib import Path
+from src.data_loader import DataLoader
 from src.document_cleaner import DocumentCleaner
+
 BASE_DIR = Path(__file__).resolve().parent.parent
+DATA_PATH = BASE_DIR / "data" / "raw" / "manuals"
+loader = DataLoader(DATA_PATH)
+documents = loader.load_document()
+cleaner = DocumentCleaner()
+cleaned_documents = cleaner.clean_documents(documents)
 
-PDF_PATH = (BASE_DIR/"data"/"raw"/"manuals"/"Download Industrial Equipment Maintenance and Troubleshooting Manual (PDF).pdf")
-cleaner_object= DocumentCleaner(PDF_PATH)
-
-headers, footers = cleaner_object.detect_headers_footers()
-
-print("Detected Headers:")
-print(headers)
-
-print("\nDetected Footers:")
-print(footers)
+print("original documents:", len(documents))
+print("cleaned documents:", len(cleaned_documents))
+print("cleaned page 10:")
+print(cleaned_documents[9].page_content)
