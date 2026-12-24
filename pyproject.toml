@@ -8,6 +8,7 @@ dependencies = [
     "faiss-cpu>=1.16.1",
     "langchain-community>=0.4.2",
     "langchain-text-splitters>=1.2.0",
+    "pdfreader>=0.4.0",
     "pymupdf>=2.3",
     "pypdf>=7.4.2",
     "sentence-transformers>=6.3.0",
