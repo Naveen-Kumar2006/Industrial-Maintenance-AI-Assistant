@@ -25,10 +25,13 @@ Answer:
 """
 
 
+import ollama
+
 class RAGPipeline:
-    
-    def __init__(self,vector_store):
+
+    def __init__(self,vector_store,model_name="qwen3:8b-q4_K_M"):
         self.vector_store_object=vector_store
+        self.llm_model_name=model_name
     
     def retrieve_context(self,query,k=3):
         retrieved_documents,distances=self.vector_store_object.search(query,k)
@@ -38,3 +41,15 @@ class RAGPipeline:
     def build_prompt(self,query,context):
         prompt=PROMPT_TEMPLATE.format(context=context,question=query)
         return prompt
+    
+    def generate_answer(self,prompt):
+        response=ollama.chat(model=self.llm_model_name,
+                             messages=[{"role":"user","content":prompt}]
+                            )
+        return response["message"]["content"]
+
+    def answer_querstion(self,query,k=3):
+        context,retrieved_documents,distances=(self.retrieve_context(query,k))
+        prompt=self.build_prompt
+        answer=self.generate_answer(prompt)
+        return answer,retrieved_documents,distances
