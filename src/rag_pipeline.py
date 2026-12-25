@@ -48,8 +48,8 @@ class RAGPipeline:
                             )
         return response["message"]["content"]
 
-    def answer_querstion(self,query,k=3):
+    def answer_question(self,query,k=3):
         context,retrieved_documents,distances=(self.retrieve_context(query,k))
-        prompt=self.build_prompt
+        prompt=self.build_prompt(query,context)
         answer=self.generate_answer(prompt)
         return answer,retrieved_documents,distances

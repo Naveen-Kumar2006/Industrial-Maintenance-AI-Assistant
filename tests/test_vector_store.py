@@ -55,3 +55,10 @@ for query in queries:
     print(context)
     print("\nNumber of retrieved documents:", len(retrieved_documents))
     print("=" * 70)
+
+
+query = "Why is the industrial motor overheating?"
+answer,retrived_documents,distances=(rag_pipeline_object.answer_question(query,k=3))
+print("*"*70)
+print("generated answer")
+print(answer)
