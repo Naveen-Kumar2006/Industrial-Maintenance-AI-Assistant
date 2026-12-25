@@ -17,8 +17,25 @@ splitter_object = RecursiveCharacterTextSplitter(chunk_size=750,chunk_overlap=15
 chunks = splitter_object.split_documents(cleaned_documents)
 print("Total chunks:", len(chunks))
 vector_store_object = VectorStore()
+embedding_model = vector_store_object.embedding_model_object.model
+texts = [chunk.page_content for chunk in chunks]
+tokenized = embedding_model.tokenizer(texts,padding=False,truncation=False)
+token_lengths = [len(ids) for ids in tokenized["input_ids"]]
+max_length = embedding_model.max_seq_length
+
+print("Embedding Token Analysis")
+print("Model maximum sequence length:", max_length)
+print("Longest chunk token length:", max(token_lengths))
+
+if max_length is None:
+    print("Chunks exceeding maximum: unavailable (maximum sequence length is not set)")
+else:
+    print("Chunks exceeding maximum:", sum(length > max_length for length in token_lengths))
+
+embedding_model=vector_store_object.embedding_model_object.model
 vector_store_object.add_documents(chunks)
 rag_pipeline_object = RAGPipeline(vector_store_object)
+
 queries = [
     "Why is the industrial motor overheating?",
     "What causes bearing overheating?",
