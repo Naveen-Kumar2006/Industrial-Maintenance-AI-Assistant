@@ -34,7 +34,12 @@ else:
 
 embedding_model=vector_store_object.embedding_model_object.model
 vector_store_object.add_documents(chunks)
+
 rag_pipeline_object = RAGPipeline(vector_store_object)
+query = "Why is the industrial motor overheating?"
+context,retrieved_documents,distances=(rag_pipeline_object.retrieve_context(query,k=3))
+prompt=rag_pipeline_object.build_prompt(query,context)
+print("GENERATED PROMPT:" ,prompt)
 
 queries = [
     "Why is the industrial motor overheating?",
