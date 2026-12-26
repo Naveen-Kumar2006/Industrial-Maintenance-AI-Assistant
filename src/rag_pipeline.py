@@ -24,7 +24,6 @@ Question:
 Answer:
 """
 
-
 import ollama
 
 class RAGPipeline:

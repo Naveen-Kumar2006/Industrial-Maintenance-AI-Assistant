@@ -20,12 +20,15 @@ class VectorStore:
         print("Total vector stored : ",self.index.ntotal)
         print("Total documents mapped :",len(self.documents))
 
-    def search(self,query,k=3):
-        query_embeddings=self.embedding_model_object.generate_embeddings(query)
-        query_embeddings=np.asarray(query_embeddings,dtype="float32")
+    def search(self, query, k=3):
+        query_embeddings = self.embedding_model_object.generate_embeddings([query])
 
-        distances,indices=self.index.search(query_embeddings,k)
+        query_embeddings = np.asarray(query_embeddings,dtype="float32").reshape(1, -1)
 
-        retireved_documents=[self.documents[int(index)] for index in indices[0] if index != -1]
-
-        return retireved_documents,distances
+        distances, indices = self.index.search(query_embeddings, k)
+        retrieved_documents = [
+            self.documents[int(index)]
+            for index in indices[0]
+            if index != -1
+        ]
+        return retrieved_documents, distances

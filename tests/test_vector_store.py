@@ -3,14 +3,14 @@ from src.data_loader import DataLoader
 from src.document_cleaner import DocumentCleaner
 from src.vector_store import VectorStore
 from src.rag_pipeline import RAGPipeline
-from langchain_text_splitters import RecursiveCharacterTextSplitter
+
 
 def main():
     base_dir = Path(__file__).resolve().parent.parent
     data_path = base_dir / "data" / "raw" / "manuals"
 
     loader = DataLoader(data_path)
-    documents = loader.load_document()
+    documents = loader.load_documents()
 
     print("Total documents:", len(documents))
 
@@ -19,12 +19,7 @@ def main():
 
     print("Cleaned documents:", len(cleaned_documents))
 
-    splitter_object= RecursiveCharacterTextSplitter(
-        chunk_size=750,
-        chunk_overlap=150
-    )
-
-    chunks = splitter_object.split_documents(cleaned_documents)
+    chunks = loader.split_documents(cleaned_documents)
 
     print("Total chunks:", len(chunks))
 
@@ -40,14 +35,13 @@ def main():
     ]
 
     for query in queries:
-        print("\nQuery:", query)
+        print("query:", query)
 
         retrieved_documents, distances = vector_store_object.search(query, k=3)
 
         print("Top result:", retrieved_documents[0].page_content[:200])
         print("Distance:", distances[0][0])
 
-    
     rag_pipeline = RAGPipeline(vector_store_object)
 
     query = "Why is the industrial motor overheating?"
@@ -59,6 +53,7 @@ def main():
     print("User Question:", query)
     print("Generated Answer:")
     print(answer)
+
 
 if __name__ == "__main__":
     main()
