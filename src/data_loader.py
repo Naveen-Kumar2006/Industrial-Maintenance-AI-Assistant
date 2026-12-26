@@ -1,9 +1,10 @@
 from pathlib import Path
 from langchain_community.document_loaders import PyPDFLoader
+from langchain_text_splitters import RecursiveCharacterTextSplitter
 class DataLoader:
     def __init__(self,data_path):
         self.data_path=data_path
-    def load_document(self):
+    def load_documents(self):
         if self.data_path.exists():
             documents=[]
             pdf_file=list(self.data_path.rglob("*.pdf"))
@@ -16,4 +17,8 @@ class DataLoader:
             loaded_docs=loader.load()
             documents.extend(loaded_docs)
         return documents
-    
+
+    def split_documents(self,documents):
+        splitter=RecursiveCharacterTextSplitter(chunk_size=750,chunk_overlap=150)
+        chunks=splitter.split_documents(documents)
+        return chunks
