@@ -26,6 +26,10 @@ def main():
     vector_store_object = VectorStore()
     vector_store_object.add_documents(chunks)
 
+    vector_store_object.save()
+    loaded_vector_store=VectorStore()
+    loaded_vector_store.load()
+
     queries = [
         "Why is the industrial motor overheating?",
         "Why is a bearing overheating?",
@@ -37,12 +41,12 @@ def main():
     for query in queries:
         print("query:", query)
 
-        retrieved_documents, distances = vector_store_object.search(query, k=3)
+        retrieved_documents, distances = loaded_vector_store.search(query, k=3)
 
         print("Top result:", retrieved_documents[0].page_content[:200])
         print("Distance:", distances[0][0])
 
-    rag_pipeline = RAGPipeline(vector_store_object)
+    rag_pipeline = RAGPipeline(loaded_vector_store)
 
     query = "Why is the industrial motor overheating?"
 
