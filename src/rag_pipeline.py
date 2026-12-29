@@ -6,8 +6,7 @@ Answer the user's question using the provided context.
 Instructions:
 1. Identify only information relevant to the user's question.
 2. Ignore unrelated technical information.
-3. Do not include unnecessary headers, footers, page numbers,
-   or document metadata.
+3. Ignore unnecessary headers, footers and metadata.
 4. Preserve important technical terms and specifications.
 5. Explain troubleshooting procedures clearly.
 6. Never invent technical information.
@@ -24,6 +23,7 @@ Question:
 Answer:
 """
 
+
 import ollama
 
 class RAGPipeline:
@@ -33,9 +33,9 @@ class RAGPipeline:
         self.llm_model_name=model_name
     
     def retrieve_context(self,query,k=3):
-        retrieved_documents,distances=self.vector_store_object.search(query,k)
+        retrieved_documents=self.vector_store_object.search(query,k=k)
         context="\n\n".join(document.page_content for document in retrieved_documents)
-        return context,retrieved_documents,distances
+        return context,retrieved_documents 
     
     def build_prompt(self,query,context):
         prompt=PROMPT_TEMPLATE.format(context=context,question=query)
@@ -48,7 +48,7 @@ class RAGPipeline:
         return response["message"]["content"]
 
     def answer_question(self,query,k=3):
-        context,retrieved_documents,distances=(self.retrieve_context(query,k))
+        context,retrieved_documents=self.retrieve_context(query,k)
         prompt=self.build_prompt(query,context)
         answer=self.generate_answer(prompt)
-        return answer,retrieved_documents,distances
+        return answer,retrieved_documents
