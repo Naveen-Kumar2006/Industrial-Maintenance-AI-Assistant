@@ -80,7 +80,14 @@ def main():
     for query in queries:
         print("\nQuery:", query)
         retrieved_documents = vector_store_object.search(query, k=3)
-        print("Top result:", retrieved_documents[0].page_content[:200])
+        for i,document in enumerate(retrieved_documents,start=1):
+            source=Path(document.metadata["source"]).name
+            page=document.metadata["page"]+1
+            print(f"Result {i}")
+            print(f"Source:{source}")
+            print(f"Page : {page}")
+            print(f"content: {document.page_content}")
+            
 
     rag_pipeline_object = RAGPipeline(vector_store_object)
     query = "Why is the industrial motor overheating?"
