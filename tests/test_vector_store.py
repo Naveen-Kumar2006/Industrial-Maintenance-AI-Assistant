@@ -9,26 +9,25 @@ def main():
     base_dir = Path(__file__).resolve().parent.parent
     data_path = base_dir / "data" / "raw" / "manuals"
 
-    loader = DataLoader(data_path)
-    documents = loader.load_documents()
-
-    print("Total documents:", len(documents))
-
-    cleaner = DocumentCleaner()
-    cleaned_documents = cleaner.clean_documents(documents)
-
-    print("Cleaned documents:", len(cleaned_documents))
-
-    chunks = loader.split_documents(cleaned_documents)
-
-    print("Total chunks:", len(chunks))
-
     vector_store_object = VectorStore()
-    vector_store_object.add_documents(chunks)
+    index_path=base_dir/"vector_store"
 
-    vector_store_object.save()
-    loaded_vector_store=VectorStore()
-    loaded_vector_store.load()
+    if (index_path/"index.faiss").exists() and (index_path/"index.pkl").exists():
+        print("Exisiting vectore store is founded\n")
+        vector_store_object.load(str(index_path))
+    else:
+        print("Building new vector store........\n")
+        loader_object=DataLoader(data_path)
+        documents=loader_object.load_documents()
+
+        cleaner_object=DocumentCleaner()
+        cleaned_documents=cleaner_object.clean_documents(documents)
+
+        chunks=loader_object.split_documents(cleaned_documents)
+
+        vector_store_object.add_documents(chunks)
+        vector_store_object.save(str(index_path))
+
 
     queries = [
         "Why is the industrial motor overheating?",
@@ -41,18 +40,15 @@ def main():
     for query in queries:
         print("query:", query)
 
-        retrieved_documents, distances = loaded_vector_store.search(query, k=3)
+        retrieved_documents= vector_store_object.search(query, k=3)
 
         print("Top result:", retrieved_documents[0].page_content[:200])
-        print("Distance:", distances[0][0])
 
-    rag_pipeline = RAGPipeline(loaded_vector_store)
+    rag_pipeline_object= RAGPipeline(vector_store_object)
 
     query = "Why is the industrial motor overheating?"
 
-    answer, retrieved_documents, distances = (
-        rag_pipeline.answer_question(query, k=3)
-    )
+    answer, retrieved_documents=rag_pipeline_object.answer_question(query, k=3)
 
     print("User Question:", query)
     print("Generated Answer:")
