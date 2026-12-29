@@ -78,15 +78,19 @@ def main():
     ]
 
     for query in queries:
-        print("\nQuery:", query)
-        retrieved_documents = vector_store_object.search(query, k=3)
-        for i,document in enumerate(retrieved_documents,start=1):
-            source=Path(document.metadata["source"]).name
-            page=document.metadata["page"]+1
-            print(f"Result {i}")
-            print(f"Source:{source}")
-            print(f"Page : {page}")
-            print(f"content: {document.page_content}")
+        print("Query:", query)
+
+        retrieved_documents = vector_store_object.search_with_scores(query, k=3)
+
+        for i, (document, score) in enumerate(retrieved_documents, start=1):
+            source = Path(document.metadata["source"]).name
+            page = document.metadata["page"] + 1
+
+            print(f"\nResult {i}")
+            print(f"Source: {source}")
+            print(f"Page: {page}")
+            print(f"Distance: {float(score):.4f}")
+            print(f"Content: {document.page_content[:200]}")
             
 
     rag_pipeline_object = RAGPipeline(vector_store_object)

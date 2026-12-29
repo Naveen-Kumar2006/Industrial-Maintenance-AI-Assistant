@@ -17,6 +17,13 @@ class VectorStore:
         retrieved_documents=self.index.similarity_search(query,k=k)
         return retrieved_documents
 
+    def search_with_scores(self, query, k=3):
+        if self.index is None:
+            raise RuntimeError("Vector store has not been initialized.")
+
+        retrieved_results = self.index.similarity_search_with_score(query,k=k)
+        return retrieved_results
+
     def save(self, directory="vector_store"):
         if self.index is None:
             raise RuntimeError("Vector store has not been initialized. Add documents before saving.")
