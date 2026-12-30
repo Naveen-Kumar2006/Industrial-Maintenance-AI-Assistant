@@ -49,6 +49,9 @@ class RAGPipeline:
 
     def answer_question(self,query,k=3):
         context,retrieved_documents=self.retrieve_context(query,k)
-        prompt=self.build_prompt(query,context)
-        answer=self.generate_answer(prompt)
-        return answer,retrieved_documents
+        if retrieved_documents:
+            prompt=self.build_prompt(query,context)
+            answer=self.generate_answer(prompt)
+            return answer,retrieved_documents
+        else:
+            return "I couldn't find relevant information in the available maintenance documents.", []

@@ -101,6 +101,19 @@ def main():
     print("Generated Answer:")
     print(answer)
 
+    class EmptyVectorStore:
+        def search(self, query, k=3):
+            return []
+
+    empty_rag_pipeline = RAGPipeline(EmptyVectorStore())
+
+    fallback_answer, fallback_documents = empty_rag_pipeline.answer_question("How do I repair a spacecraft engine?")
+
+    print("Fallback Test:")
+    print("Answer:", fallback_answer)
+    print("Retrieved documents:", fallback_documents)
+
+
 
 if __name__ == "__main__":
     main()
